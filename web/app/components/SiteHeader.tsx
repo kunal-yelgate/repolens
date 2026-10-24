@@ -13,6 +13,7 @@ export default function SiteHeader() {
           src="/repolens-logo.png"
           width={48}
         />
+        <span>RepoLens</span>
       </Link>
       <nav aria-label="Main navigation" className="main-nav">
         <Link href="/#features">Features</Link>

@@ -349,6 +349,7 @@ export default function Home() {
             src="/repolens-logo.png"
             width={32}
           />
+          <span>RepoLens</span>
         </Link>
         <span>Understand the code. Ship with context.</span>
         <div>
