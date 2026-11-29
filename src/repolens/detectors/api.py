@@ -1,6 +1,6 @@
 """API endpoint detector and route aggregator."""
 
-from typing import Dict, List
+from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 
 from repolens.detectors.base import BaseDetector
@@ -16,10 +16,11 @@ class DiscoveredEndpoint(BaseModel):
     handler_name: str
     framework: str
     auth_required: bool = False
+    auth_evidence: Optional[str] = None
 
 
 class APIDetector(BaseDetector):
-    """Detects REST and web API routes across backend frameworks."""
+    """Detects REST and web API routes across backend frameworks with evidence."""
 
     def detect(
         self,
@@ -39,6 +40,7 @@ class APIDetector(BaseDetector):
                         handler_name=route.handler_name,
                         framework=route.framework,
                         auth_required=route.auth_required,
+                        auth_evidence=getattr(route, "auth_evidence", None),
                     )
                 )
 

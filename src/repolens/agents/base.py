@@ -1,7 +1,7 @@
 """AI reasoning agents for codebase understanding, Q&A, and onboarding."""
 
 from typing import Dict, List, Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from repolens.ai.base import BaseLLMProvider
 from repolens.analysis.orchestrator import AnalysisResult
@@ -11,8 +11,11 @@ from repolens.analysis.ranking import CodebaseRanker
 class AgentResponse(BaseModel):
     answer: str
     confidence: float
-    evidence: List[str]
-    locations: List[str]
+    evidence: List[str] = Field(default_factory=list)
+    locations: List[str] = Field(default_factory=list)
+    verified_citations: List[str] = Field(default_factory=list)
+    unverified_citations: List[str] = Field(default_factory=list)
+    is_ai_generated: bool = False
 
 
 SYSTEM_PROMPT_CORE = """You are RepoLens, an autonomous software repository architecture and intelligence agent.

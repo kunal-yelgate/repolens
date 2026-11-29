@@ -46,8 +46,8 @@ repolens/
 
 ## 4. How the Application Starts (Entry Points)
 - `pyproject.toml`: Declared console script 'repolens' in pyproject.toml
-- `tests/unit/test_parsers.py`: Instantiates FastAPI application
 - `tests/unit/test_detectors.py`: Instantiates FastAPI application
+- `tests/unit/test_parsers.py`: Instantiates FastAPI application
 - `tests/integration/test_fixtures.py`: Instantiates FastAPI application
 - `src/repolens/detectors/entrypoint.py`: Instantiates FastAPI application
 - `src/repolens/cli/main.py`: Python executable block (if __name__ == '__main__':)

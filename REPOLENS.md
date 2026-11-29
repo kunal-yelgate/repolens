@@ -71,8 +71,8 @@ repolens/
 
 ## 5. Main Entry Points
 - `pyproject.toml`: Declared console script 'repolens' in pyproject.toml *(Confidence: 95%)*
-- `tests/unit/test_parsers.py`: Instantiates FastAPI application *(Confidence: 95%)*
 - `tests/unit/test_detectors.py`: Instantiates FastAPI application *(Confidence: 95%)*
+- `tests/unit/test_parsers.py`: Instantiates FastAPI application *(Confidence: 95%)*
 - `tests/integration/test_fixtures.py`: Instantiates FastAPI application *(Confidence: 95%)*
 - `src/repolens/detectors/entrypoint.py`: Instantiates FastAPI application *(Confidence: 95%)*
 - `src/repolens/cli/main.py`: Python executable block (if __name__ == '__main__':) *(Confidence: 85%)*
@@ -80,7 +80,7 @@ repolens/
 ## 6. Database & Persistence
 - **Technology**: `Relational Database (SQL)`
 - **ORM**: `Ecto`
-- **Models / Schemas**: `LLMResponse`, `RepositoryInfo`, `AgentResponse`, `DiscoveredEndpoint`, `SecurityConfig`, `SecurityFinding`, `GraphNode`, `ProjectConfig`, `TestFailureItem`, `CICDInfo`, `EntryPointInfo`, `DirectoryMetadata`, `MonorepoInfo`, `EvidenceRecord`, `FindingEvidence`
+- **Models / Schemas**: `RepositoryInfo`, `EntryPointInfo`, `SecurityFinding`, `DiscoveredEndpoint`, `GraphNode`, `architecture`, `EnvVarInfo`, `DatabaseInfo`, `ArchitecturalConcern`, `ParsedRoute`, `ParsedImport`, `AnalysisConfig`, `ConfidenceScore`, `MonorepoInfo`, `TestFailureItem`
 
 ## 7. Environment Variables
 - `ANTHROPIC_API_KEY` (Required) — Used by: `src/repolens/ai/factory.py`, `src/repolens/config/loader.py`
@@ -134,4 +134,4 @@ graph TD
 ```
 
 ---
-*Analysis generated on 2026-10-04 01:15:43*
+*Analysis generated on 2026-10-04 01:19:38*

@@ -30,8 +30,8 @@ graph TD
 
 ## 3. Entry Points & Control Flow
 - **`pyproject.toml`** (cli): Declared console script 'repolens' in pyproject.toml
-- **`tests/unit/test_parsers.py`** (web_application): Instantiates FastAPI application
 - **`tests/unit/test_detectors.py`** (web_application): Instantiates FastAPI application
+- **`tests/unit/test_parsers.py`** (web_application): Instantiates FastAPI application
 - **`tests/integration/test_fixtures.py`** (web_application): Instantiates FastAPI application
 - **`src/repolens/detectors/entrypoint.py`** (web_application): Instantiates FastAPI application
 - **`src/repolens/cli/main.py`** (executable_script): Python executable block (if __name__ == '__main__':)
@@ -39,7 +39,7 @@ graph TD
 ## 4. Persistence Architecture
 - **Engine**: `Relational Database (SQL)`
 - **ORM/Driver**: `Ecto`
-- **Entities**: LLMResponse, RepositoryInfo, AgentResponse, DiscoveredEndpoint, SecurityConfig, SecurityFinding, GraphNode, ProjectConfig, TestFailureItem, CICDInfo, EntryPointInfo, DirectoryMetadata, MonorepoInfo, EvidenceRecord, FindingEvidence, ParsedSource, RepositoryInventory, ParsedClass, GraphEdge, ArchitecturalConcern, architecture, FileMetadata, ArchitectureFinding, AnalysisResult, EnvVarInfo, supporting, ParsedRoute, TestFrameworkInfo, ProjectCommandsInfo, OutputConfig
+- **Entities**: RepositoryInfo, EntryPointInfo, SecurityFinding, DiscoveredEndpoint, GraphNode, architecture, EnvVarInfo, DatabaseInfo, ArchitecturalConcern, ParsedRoute, ParsedImport, AnalysisConfig, ConfidenceScore, MonorepoInfo, TestFailureItem, CICDInfo, TestFrameworkInfo, AgentResponse, StructuredCodebaseContext, supporting, SearchResult, OutputConfig, ParsedFunction, ArchitectureFinding, AIConfig, DirectoryMetadata, ParsedSource, AnalysisResult, LLMResponse, ParsedClass
 
 ## 5. Potential Architectural Concerns & Smells
 - No major architectural violations detected.

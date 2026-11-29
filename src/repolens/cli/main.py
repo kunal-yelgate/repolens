@@ -9,6 +9,7 @@ from repolens.cli.analyze import run_analyze
 from repolens.cli.ask import run_ask_cmd, run_explain_cmd, run_find_cmd
 from repolens.cli.doctor import run_doctor
 from repolens.cli.graph import run_graph_cmd
+from repolens.cli.impact import run_impact_cmd
 from repolens.cli.security import (
     run_api_cmd,
     run_config_cmd,
@@ -35,6 +36,7 @@ app.command(name="explain", help="Explain complete architecture or specific modu
 app.command(name="ask", help="Ask questions about how components work or where to change code.")(run_ask_cmd)
 app.command(name="find", help="Ranked codebase search across files and symbols.")(run_find_cmd)
 app.command(name="graph", help="Visualize module and dependency relationships.")(run_graph_cmd)
+app.command(name="impact", help="Analyze codebase impact of modifying a file or symbol.")(run_impact_cmd)
 app.command(name="test", help="Safely run tests, analyze failures, and suggest fixes.")(run_test_cmd)
 app.command(name="setup", help="Interactive setup assistant to configure dependencies.")(run_setup_cmd)
 app.command(name="security", help="Scan for hardcoded secrets and security risks.")(run_security_cmd)

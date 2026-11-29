@@ -67,3 +67,15 @@ def log_warning(msg: str) -> None:
 
 def log_error(msg: str) -> None:
     logger.error(msg)
+
+
+def print_info(msg: str) -> None:
+    console.print(f"[cyan]ℹ {msg}[/cyan]")
+
+
+def print_error(msg: str) -> None:
+    error_console.print(f"[bold red]✗ {msg}[/bold red]")
+
+
+def print_success(msg: str) -> None:
+    console.print(f"[bold green]✓ {msg}[/bold green]")

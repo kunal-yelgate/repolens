@@ -72,6 +72,29 @@ class AnalysisResult(BaseModel):
     mermaid_diagram: str = ""
     structured_context: Optional[StructuredCodebaseContext] = None
 
+    @property
+    def languages(self) -> Dict[str, float]:
+        """Convenience accessor for detected language percentages."""
+        return self.repository.languages
+
+    @property
+    def frameworks(self) -> List[str]:
+        """Convenience accessor for detected frameworks."""
+        return self.repository.frameworks
+
+    @property
+    def file_count(self) -> int:
+        """Convenience accessor for total scanned files."""
+        return self.repository.total_files
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Serialize analysis results to a dictionary."""
+        return self.model_dump()
+
+    def to_json(self, indent: int = 2) -> str:
+        """Serialize analysis results to formatted JSON."""
+        return self.model_dump_json(indent=indent)
+
 
 class AnalysisOrchestrator:
     """Orchestrates deterministic static analysis and knowledge graph construction."""
@@ -167,41 +190,52 @@ class AnalysisOrchestrator:
 
         arch_findings: List[ArchitectureFinding] = []
         if frontend_fw and backend_fw:
+            ev_list = [
+                f"Frontend: {frontend_fw}",
+                f"Backend API: {backend_fw}",
+            ]
+            if db_name:
+                ev_list.append(f"Database: {db_name}")
+            src_dirs = [d for d in ["frontend", "backend", "client", "server", "app"] if d in inventory.directories]
+            conf = 0.95 if (len(ev_list) >= 3 and src_dirs) else 0.85
             arch_findings.append(
                 ArchitectureFinding(
                     architecture="Full-Stack (Client-Server / REST API)",
-                    confidence=0.92,
-                    evidence=[
-                        f"Frontend: {frontend_fw}",
-                        f"Backend API: {backend_fw}",
-                        f"Database: {db_name or 'Configured persistence'}",
-                    ],
-                    source_dirs=[d for d in ["frontend", "backend", "client", "server", "app"] if d in inventory.directories],
+                    confidence=conf,
+                    evidence=ev_list,
+                    source_dirs=src_dirs,
                 )
             )
         elif backend_fw:
+            ev_list = [f"Backend API framework: {backend_fw}"]
+            if db_name:
+                ev_list.append(f"Database: {db_name}")
+            src_dirs = [d for d in ["app", "api", "routes", "services", "models"] if d in inventory.directories]
+            conf = 0.90 if src_dirs else 0.75
             arch_findings.append(
                 ArchitectureFinding(
                     architecture="Layered Backend Service",
-                    confidence=0.88,
-                    evidence=[f"Backend API framework: {backend_fw}"],
-                    source_dirs=[d for d in ["app", "api", "routes", "services", "models"] if d in inventory.directories],
+                    confidence=conf,
+                    evidence=ev_list,
+                    source_dirs=src_dirs,
                 )
             )
         elif "CLI tool" in project_types:
+            src_dirs = [d for d in ["cli", "cmd", "bin"] if d in inventory.directories]
+            conf = 0.90 if src_dirs else 0.70
             arch_findings.append(
                 ArchitectureFinding(
                     architecture="Modular CLI Application",
-                    confidence=0.90,
+                    confidence=conf,
                     evidence=["Command line entrypoint and CLI structure"],
-                    source_dirs=[d for d in ["cli", "cmd", "bin"] if d in inventory.directories],
+                    source_dirs=src_dirs,
                 )
             )
         else:
             arch_findings.append(
                 ArchitectureFinding(
                     architecture="Standard Modular Architecture",
-                    confidence=0.75,
+                    confidence=0.60,
                     evidence=["Structured repository source tree"],
                     source_dirs=list(inventory.directories.keys())[:5],
                 )

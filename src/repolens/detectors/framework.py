@@ -1,6 +1,7 @@
 """Framework and library detection using manifest analysis and source evidence."""
 
 import json
+import re
 from pathlib import Path
 from typing import Dict, List, Set
 
@@ -154,12 +155,9 @@ class FrameworkDetector(BaseDetector):
                         all_deps.update(data.get("devDependencies", {}))
 
                         for dep_name in all_deps:
-                            dep_lower = dep_name.lower()
+                            dep_lower = dep_name.lower().strip()
                             if dep_lower in JS_FRAMEWORK_MAP:
                                 frameworks.add(JS_FRAMEWORK_MAP[dep_lower])
-                            for k, v in JS_FRAMEWORK_MAP.items():
-                                if k in dep_lower:
-                                    frameworks.add(v)
                     except Exception:
                         pass
 
@@ -170,10 +168,9 @@ class FrameworkDetector(BaseDetector):
                     for line in content.splitlines():
                         cleaned = line.lower().strip()
                         if cleaned and not cleaned.startswith("#") and not cleaned.startswith("["):
-                            pkg_name = cleaned.split("==")[0].split(">=")[0].split("<=")[0].split("~=")[0].split(";")[0].strip('",\' ')
-                            for k, v in PYTHON_FRAMEWORK_MAP.items():
-                                if k == pkg_name or f'"{k}"' in cleaned or f"'{k}'" in cleaned or k in pkg_name:
-                                    frameworks.add(v)
+                            pkg_name = re.split(r'[=><~;\[]', cleaned)[0].strip('",\' ')
+                            if pkg_name in PYTHON_FRAMEWORK_MAP:
+                                frameworks.add(PYTHON_FRAMEWORK_MAP[pkg_name])
 
             # 3. Go mod
             elif fname_lower == "go.mod":

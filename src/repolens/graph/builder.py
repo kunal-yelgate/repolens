@@ -45,6 +45,77 @@ class KnowledgeGraph:
             return list(self.graph.successors(node_id))
         return []
 
+    def get_dependencies(self, node_id: str) -> List[str]:
+        """Return target nodes this node depends on (successors in imports/calls)."""
+        if node_id in self.graph:
+            return list(self.graph.successors(node_id))
+        return []
+
+    def get_dependents(self, node_id: str) -> List[str]:
+        """Return source nodes that depend on this node (predecessors in imports/calls)."""
+        if node_id in self.graph:
+            return list(self.graph.predecessors(node_id))
+        return []
+
+    def find_shortest_path(self, source_id: str, target_id: str) -> Optional[List[str]]:
+        """Find the shortest dependency path between two nodes if one exists."""
+        if source_id in self.graph and target_id in self.graph:
+            try:
+                return nx.shortest_path(self.graph, source_id, target_id)
+            except (nx.NetworkXNoPath, nx.NodeNotFound):
+                return None
+        return None
+
+    def find_connected_components(self) -> List[List[str]]:
+        """Find weakly connected subgraphs in the repository knowledge graph."""
+        return [list(c) for c in nx.weakly_connected_components(self.graph)]
+
+    def filter_by_type(
+        self,
+        node_type: Optional[EntityType] = None,
+        relation_type: Optional[RelationType] = None,
+    ) -> "KnowledgeGraph":
+        """Filter the graph to a subset of node types and/or relation types."""
+        sub_kg = KnowledgeGraph()
+        allowed_nodes = set()
+        for node in self.nodes_by_id.values():
+            if node_type is None or node.entity_type == node_type:
+                sub_kg.add_node(node)
+                allowed_nodes.add(node.id)
+
+        for edge in self.edges_list:
+            if edge.source in allowed_nodes and edge.target in allowed_nodes:
+                if relation_type is None or edge.relation == relation_type:
+                    sub_kg.add_edge(edge)
+
+        return sub_kg
+
+    def export_json(self, indent: int = 2) -> str:
+        """Export the complete graph to JSON format."""
+        import json
+        data = {
+            "nodes": [n.model_dump() for n in self.nodes_by_id.values()],
+            "edges": [e.model_dump() for e in self.edges_list],
+        }
+        return json.dumps(data, indent=indent)
+
+    def export_graphml(self, path: Optional[Path] = None) -> Optional[str]:
+        """Export the graph in GraphML format for Gephi, Cytoscape, or NetworkX."""
+        # Convert any non-primitive attributes to strings
+        exportable_g = nx.DiGraph()
+        for u, data in self.graph.nodes(data=True):
+            clean_attrs = {k: str(v) for k, v in data.items()}
+            exportable_g.add_node(u, **clean_attrs)
+        for u, v, data in self.graph.edges(data=True):
+            clean_attrs = {k: str(v) for k, v in data.items()}
+            exportable_g.add_edge(u, v, **clean_attrs)
+
+        if path:
+            nx.write_graphml(exportable_g, str(path))
+            return None
+        lines = list(nx.generate_graphml(exportable_g))
+        return "\n".join(lines)
+
     def find_circular_dependencies(self) -> List[List[str]]:
         """Find simple cycles among File/Module nodes in the graph."""
         file_subgraph = nx.DiGraph()

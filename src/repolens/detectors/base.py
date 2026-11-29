@@ -32,6 +32,15 @@ class DatabaseInfo(BaseModel):
     migrations_dir: Optional[str] = None
 
 
+class FrameworkFinding(BaseModel):
+    name: str
+    version: Optional[str] = None
+    category: str = "framework"
+    confidence: str = "HIGH"
+    evidence_files: List[str] = Field(default_factory=list)
+    detection_method: str = "manifest_exact_match"
+
+
 class ArchitectureFinding(BaseModel):
     architecture: str
     confidence: float
